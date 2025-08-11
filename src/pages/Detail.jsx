@@ -15,57 +15,97 @@ export const Detail = () => {
 
   return (
     <>
-      <div className="px-20">
-        <div className="flex items-center">
-          <Link className="underline mr-2">Trang chủ</Link>
-          <div className="mr-2 text-3xl">
-            <Icon icon="material-symbols-light:navigate-next" />
-          </div>
-          <Link className="underline mr-2">BĐS Từ chủ đầu tư</Link>
-          <div className="mr-2 text-3xl">
-            <Icon icon="material-symbols-light:navigate-next" />
-          </div>
-          <span className="underline mr-2">{id}</span>
-        </div>
-        <button className="rounded-2xl m-5 p-5 px-10 bg-neutral-200">
-          So sánh
+      <div className="max-w-[1440px] mx-auto px-4 md:px-8 lg:px-20 py-8">
+        {/* Breadcrumb */}
+        <nav className="flex items-center space-x-2 text-gray-600 mb-8">
+          <Link className="hover:text-blue-600 transition-colors duration-200 text-sm md:text-base">Trang chủ</Link>
+          <Icon icon="material-symbols-light:navigate-next" className="text-2xl" />
+          <Link className="hover:text-blue-600 transition-colors duration-200 text-sm md:text-base">BĐS Từ chủ đầu tư</Link>
+          <Icon icon="material-symbols-light:navigate-next" className="text-2xl" />
+          <span className="text-blue-600 text-sm md:text-base">{id}</span>
+        </nav>
+
+        {/* Compare Button */}
+        <button className="mb-8 px-6 py-3 bg-white hover:bg-gray-50 text-gray-700 rounded-xl shadow-sm border border-gray-200 transition-all duration-200 flex items-center gap-2 hover:shadow-md">
+          <Icon icon="material-symbols:compare-arrows" className="text-xl" />
+          <span className="font-medium">So sánh</span>
         </button>
-        <div className="flex">
-          <img src={PN_5_large} className="w-1/2 rounded-md p-2" />
-          <div className="w-1/2 p-2 flex flex-wrap">
-            <img src={PN_6_large} className="w-1/2 rounded-md p-2" />
-            <img src={PN_7_large} className="w-1/2 rounded-md p-2" />
-            <img src={PN_8_large} className="w-1/2 rounded-md p-2" />
-            <img src={PN_9_large} className="w-1/2 rounded-md p-2" />
+
+        {/* Image Gallery */}
+        <div className="flex flex-col md:flex-row gap-4 mb-12">
+          <div className="md:w-1/2 relative group">
+            <img 
+              src={PN_5_large} 
+              className="w-full h-[500px] object-cover rounded-2xl shadow-lg transition-transform duration-300 group-hover:scale-[1.02]" 
+              alt="Main property view"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl transition-opacity duration-300 opacity-0 group-hover:opacity-100"></div>
+          </div>
+          <div className="md:w-1/2 grid grid-cols-2 gap-4">
+            {[PN_6_large, PN_7_large, PN_8_large, PN_9_large].map((img, index) => (
+              <div key={index} className="relative group overflow-hidden rounded-xl">
+                <img 
+                  src={img} 
+                  className="w-full h-[240px] object-cover transition-transform duration-300 group-hover:scale-110" 
+                  alt={`Property view ${index + 1}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="my-5 flex">
-          <div className="w-2/3">
-            <div className="flex items-center justify-around">
-              <img src={PN_5_large} className="w-2/12 rounded-md" />
-              <div className="text-indigo-800 text-2xl font-bold">
-                Vinhomes OCean Park - {id}
-              </div>
-              <div className="p-4 rounded-2xl bg-neutral-200">
-                Đăng ký tham quan
+        <div className="mt-12 flex flex-col lg:flex-row gap-8">
+          <div className="lg:w-2/3">
+            {/* Property Header */}
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="flex items-center gap-4">
+                  <img src={PN_5_large} className="w-24 h-24 rounded-xl object-cover shadow-md" />
+                  <div>
+                    <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
+                      Vinhomes Ocean Park - {id}
+                    </h1>
+                    <div className="flex items-center gap-2 text-gray-500 mt-2">
+                      <Icon icon="mdi:location" />
+                      <span>Hà Nội, Việt Nam</span>
+                    </div>
+                  </div>
+                </div>
+                <button className="px-6 py-3 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl font-medium transition-all duration-200 flex items-center gap-2">
+                  <Icon icon="material-symbols:calendar-month" />
+                  Đăng ký tham quan
+                </button>
               </div>
             </div>
 
-            <div className="py-5 px-14 my-10 inline-block text-indigo-400 rounded-2xl border-2 border-indigo-400">
+            {/* Sales Policy Button */}
+            <button className="mb-12 px-8 py-4 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-xl font-medium transition-colors duration-200 inline-flex items-center gap-2">
+              <Icon icon="material-symbols:policy-outline" />
               Chính sách bán hàng
-            </div>
-            <div>
-              <div className="text-lg font-medium">Tổng quan căn hộ</div>
-              <div>
-                Căn hộ được thiết kế dành cho các gia đình có nhiều thành viên
-                chung sống. Cấu trúc căn hộ gồm 3 phòng ngủ, 1 phòng khách, 1
-                phòng bếp, 2 nhà vệ sinh và lô gia. Sở hữu lợi thế diện tích
-                rộng rãi và các phòng ngủ nằm riêng biệt, căn hộ mở ra không
-                gian sinh hoạt chung ấm cúng, đồng thời đảm bảo đủ sự riêng tư
-                cho mỗi thành viên. Căn hộ cũng là lựa chọn phù hợp với khách
-                hàng yêu thích không gian sống rộng rãi, có thể tùy biến chức
-                năng các phòng để đáp ứng nhu cầu sử dụng.
+            </button>
+
+            {/* Overview Section */}
+            <div className="space-y-8">
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                <h2 className="text-2xl font-semibold text-gray-800 mb-6">Tổng quan căn hộ</h2>
+                <div className="prose prose-lg text-gray-600 leading-relaxed">
+                  <p>
+                    Căn hộ được thiết kế dành cho các gia đình có nhiều thành viên
+                    chung sống. Cấu trúc căn hộ gồm 3 phòng ngủ, 1 phòng khách, 1
+                    phòng bếp, 2 nhà vệ sinh và lô gia.
+                  </p>
+                  <p className="mt-4">
+                    Sở hữu lợi thế diện tích rộng rãi và các phòng ngủ nằm riêng biệt,
+                    căn hộ mở ra không gian sinh hoạt chung ấm cúng, đồng thời đảm bảo
+                    đủ sự riêng tư cho mỗi thành viên.
+                  </p>
+                  <p className="mt-4">
+                    Căn hộ cũng là lựa chọn phù hợp với khách hàng yêu thích không
+                    gian sống rộng rãi, có thể tùy biến chức năng các phòng để đáp ứng
+                    nhu cầu sử dụng.
+                  </p>
+                </div>
               </div>
               <div className="text-lg font-medium">Tòa</div>
               <div>
@@ -140,49 +180,72 @@ Kể từ khi ra mắt, các căn hộ S1 Vinhomes Ocean Park luôn nhận đư�
               <img src={beach} className="my-10 w-full"/>
             </div>
           </div>
-          <div className="w-1/3">
-            <div className="rounded-3xl p-5 border w-full">
-              <div className="flex py-5 justify-between">
-                <div className="text-center">
-                  <div className="text-xl font-medium">Giá niêm yết</div>
-                  <div className="text-sm">Đã bao gồm ví VAT & KPBT</div>
+          <div className="lg:w-1/3 space-y-6">
+            {/* Price Card */}
+            <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm sticky top-6">
+              <div className="flex flex-col gap-4 mb-6">
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-800">Giá niêm yết</h3>
+                  <p className="text-sm text-gray-500 mt-1">Đã bao gồm VAT & KPBT</p>
                 </div>
-                <div className="text-xl font-medium text-indigo-700">
+                <div className="text-2xl font-bold text-blue-600">
                   3.949.406.887 vnđ
                 </div>
               </div>
 
-              <button className="py-2 px-5 bg-indigo-950 text-white font-medium text-center w-full rounded-2xl">
+              <button className="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors duration-200 flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25">
+                <Icon icon="material-symbols:payments-outline" />
                 Đặt cọc 50.000.000 vnđ
               </button>
             </div>
-            <div className="rounded-2xl border px-10">
-              <div className="py-2 font-medium text-center text-xl">
+
+            {/* Contact Form Card */}
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+              <h3 className="text-xl font-semibold text-gray-800 text-center mb-6">
                 Hoặc chúng tôi sẽ liên hệ với quý khách
+              </h3>
+              
+              <div className="space-y-4 mb-6">
+                <div className="relative">
+                  <Icon icon="mdi:user" className="absolute left-3 top-3 text-gray-400" />
+                  <input
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200"
+                    placeholder="Họ và Tên"
+                  />
+                </div>
+                <div className="relative">
+                  <Icon icon="mdi:email" className="absolute left-3 top-3 text-gray-400" />
+                  <input
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200"
+                    placeholder="Email"
+                    type="email"
+                  />
+                </div>
+                <div className="relative">
+                  <Icon icon="mdi:phone" className="absolute left-3 top-3 text-gray-400" />
+                  <input
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all duration-200"
+                    placeholder="Số điện thoại"
+                    type="tel"
+                  />
+                </div>
               </div>
-              <div className="py-10">
-                <input
-                  className=" rounded-2xl p-2 border text-center font-medium w-full"
-                  placeholder="Họ và Tên"
-                />
-                <input
-                  className=" rounded-2xl p-2 border text-center font-medium w-full"
-                  placeholder="Email"
-                />
-                <input
-                  className=" rounded-2xl p-2 border text-center font-medium w-full"
-                  placeholder="Số điện thoại"
-                />
+
+              <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl text-blue-800 font-medium text-center mb-6">
+                Tôi muốn được tư vấn về căn hộ "Vinhomes Ocean Park - {id}"
               </div>
-              <div className="p-5 border border-black font-bold text-center">
-                Tôi muốn được tư vấn về căn hộ "Vinhomes Ocean Park - S1.112305"
-              </div>
-              <div className="text-center text-sm my-3">
-                Bằng việc bấm vào nút "Nhận tư vấn", bạn đồng ý với Chính Sách
-                Bảo Mật Thông Tin của chúng tôi.
-              </div>
-              <button className="w-full border-2 rounded-2xl mb-5 border-black font-bold text-2xl text-indigo-700">
-                Gửi
+
+              <p className="text-center text-sm text-gray-500 mb-6">
+                Bằng việc bấm vào nút "Nhận tư vấn", bạn đồng ý với{" "}
+                <Link className="text-blue-600 hover:underline">
+                  Chính Sách Bảo Mật Thông Tin
+                </Link>{" "}
+                của chúng tôi.
+              </p>
+
+              <button className="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors duration-200 flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25">
+                <Icon icon="material-symbols:send" />
+                Gửi yêu cầu tư vấn
               </button>
             </div>
           </div>
