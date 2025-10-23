@@ -1,0 +1,291 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<div class="hero min-h-[200px] bg-gradient-to-r from-primary/10 to-secondary/10">
+    <div class="hero-content text-center">
+        <div class="max-w-md">
+            <h1 class="text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Our Perfumes Collection
+            </h1>
+            <p class="py-6 text-base-content/70">Discover the finest fragrances from premium brands</p>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Enhanced Search & Filter Section -->
+    <div class="card bg-base-100 shadow-xl mb-8">
+        <div class="card-body">
+            <h2 class="card-title text-2xl mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                Search & Filter
+            </h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Search Section -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Search by name</span>
+                    </label>
+                    <div class="join">
+                        <input type="text" id="searchInput" 
+                            placeholder="Enter perfume name..." 
+                            class="input input-bordered join-item flex-1 focus:input-primary" 
+                            value="<%= typeof query !== 'undefined' ? query : '' %>">
+                        <button onclick="searchPerfumes()" class="btn btn-primary join-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text font-medium">Filter by brand</span>
+                    </label>
+                    <div class="join">
+                        <select id="brandFilter" class="select select-bordered join-item flex-1 focus:select-primary">
+                            <option value="">All Brands</option>
+                            <% if (brands && brands.length > 0) { %>
+                                <% brands.forEach(brand => { %>
+                                    <option value="<%= brand._id %>" 
+                                        <%= (typeof selectedBrand !== 'undefined' && selectedBrand === brand._id.toString()) ? 'selected' : '' %>>
+                                        <%= brand.brandName %>
+                                    </option>
+                                <% }) %>
+                            <% } %>
+                        </select>
+                        <button onclick="filterByBrand()" class="btn btn-secondary join-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z" />
+                            </svg>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2 mt-4">
+                <button onclick="clearFilters()" class="btn btn-ghost btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    Clear All
+                </button>
+                <div class="badge badge-outline">
+                    <%= perfumes ? perfumes.length : 0 %> perfume<%= (perfumes && perfumes.length !== 1) ? 's' : '' %> found
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <% if (perfumes && perfumes.length > 0) { %>
+        <!-- Enhanced Grid Layout -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <% perfumes.forEach(perfume => { %>
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 group">
+                    <!-- Image with overlay -->
+                    <figure class="relative overflow-hidden">
+                        <img src="<%= perfume.uri || 'https://via.placeholder.com/400x300?text=No+Image' %>"
+                            alt="<%= perfume.perfumeName %>" 
+                            class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105" />
+                        
+                        <!-- Price overlay -->
+                        <div class="absolute top-4 right-4">
+                            <div class="badge badge-primary badge-lg font-bold shadow-lg">
+                                $<%= perfume.price || 0 %>
+                            </div>
+                        </div>
+
+                        <!-- Concentration badge -->
+                        <div class="absolute top-4 left-4">
+                            <div class="badge badge-secondary shadow-lg">
+                                <%= perfume.concentration %>
+                            </div>
+                        </div>
+                    </figure>
+
+                    <div class="card-body p-4">
+                        <!-- Title and Brand -->
+                        <div class="space-y-2">
+                            <h2 class="card-title text-lg font-bold line-clamp-2">
+                                <%= perfume.perfumeName %>
+                            </h2>
+                            <p class="text-sm text-primary font-medium">
+                                <%= perfume.brand ? perfume.brand.brandName : 'Unknown Brand' %>
+                            </p>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-1 my-3">
+                            <div class="badge badge-outline badge-sm">
+                                <%= perfume.targetAudience %>
+                            </div>
+                            <div class="badge badge-ghost badge-sm">
+                                <%= perfume.volume || 0 %>ml
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <p class="text-sm text-base-content/70 line-clamp-3 mb-4">
+                            <%= perfume.description ? 
+                                (perfume.description.length > 80 ? 
+                                    perfume.description.substring(0, 80) + '...' : 
+                                    perfume.description) : 
+                                'No description available' %>
+                        </p>
+
+                        <!-- Action Button -->
+                        <div class="card-actions justify-end mt-auto">
+                            <a href="/perfumes/<%= perfume._id %>" 
+                                class="btn btn-primary btn-sm w-full group-hover:btn-secondary transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+        <!-- Pagination or Load More (if needed) -->
+        <div class="flex justify-center mt-12">
+            <div class="join">
+                <button class="join-item btn btn-outline">«</button>
+                <button class="join-item btn btn-outline">Page 1</button>
+                <button class="join-item btn btn-outline">»</button>
+            </div>
+        </div>
+
+    <% } else { %>
+        <!-- Enhanced Empty State -->
+        <div class="hero min-h-[400px]">
+            <div class="hero-content text-center">
+                <div class="max-w-md">
+                    <div class="mb-8">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-3xl font-bold text-base-content/60 mb-4">No perfumes found</h2>
+                    <p class="text-base-content/40 mb-6">
+                        We couldn't find any perfumes matching your criteria. 
+                        Try adjusting your search or filters.
+                    </p>
+                    <div class="space-x-2">
+                        <button onclick="clearFilters()" class="btn btn-primary">
+                            Clear Filters
+                        </button>
+                        <a href="/" class="btn btn-ghost">
+                            View All Perfumes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<!-- Enhanced JavaScript -->
+<script>
+    function searchPerfumes() {
+        const searchValue = document.getElementById('searchInput').value.trim();
+        if (searchValue) {
+            window.location = `/search?q=${encodeURIComponent(searchValue)}`;
+        } else {
+            window.location = '/';
+        }
+    }
+
+    function filterByBrand() {
+        const brandValue = document.getElementById('brandFilter').value;
+        if (brandValue) {
+            window.location = `/filter?brand=${encodeURIComponent(brandValue)}`;
+        } else {
+            window.location = '/';
+        }
+    }
+
+    function clearFilters() {
+        window.location = '/';
+    }
+
+    // Enhanced search functionality
+    document.getElementById('searchInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            searchPerfumes();
+        }
+    });
+
+    // Auto-filter when brand changes
+    document.getElementById('brandFilter').addEventListener('change', function() {
+        filterByBrand();
+    });
+
+    // Add loading states
+    function showLoading(button) {
+        button.classList.add('loading');
+        button.disabled = true;
+    }
+
+    // Smooth scroll to results
+    function scrollToResults() {
+        document.querySelector('.grid').scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+        });
+    }
+
+    // Add search suggestions (if you want to implement)
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        // You can add search suggestions here
+        console.log('Search input:', e.target.value);
+    });
+</script>
+
+<!-- Additional CSS for better styling -->
+<style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .card {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .badge {
+        transition: all 0.2s ease;
+    }
+
+    .hero {
+        background-image: 
+            radial-gradient(circle at 25% 25%, rgba(var(--p), 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 75% 75%, rgba(var(--s), 0.1) 0%, transparent 50%);
+    }
+</style>
+
+<%- include('partials/footer') %>
